@@ -1,59 +1,29 @@
 # OpenAI + Anthropic · 2026-11-15
-# ChatGPT、Codex、Claude 和 Claude Code 的合并分流规则。共享服务同一主机上的其他应用流量也会命中。
-# 配套来源
+# 按域名匹配。来源包含官方网络文档和社区项目中的产品专属主机。
 # https://github.com/v2fly/domain-list-community/blob/master/data/openai
 # https://github.com/v2fly/domain-list-community/blob/master/data/anthropic
 # https://ip.net.coffee/claude/site.html
 # https://help.openai.com/en/articles/9247338
 # https://code.claude.com/docs/en/network-config
 # https://code.claude.com/docs/en/desktop#network-access-requirements
-# https://github.com/anthropics/claude-code/blob/main/.devcontainer/init-firewall.sh
-# https://support.claude.com/en/articles/14328960
-# https://docs.withpersona.com/security
-# 仅按域名分流，包含精确域名、后缀和主机名模式。策略组由引用此规则集的配置指定。
 # Mihomo rule-provider: behavior: classical, format: yaml
 payload:
 
-# OpenAI 主服务、静态资源和用户内容
+# OpenAI 服务、静态资源、用户内容和产品入口
   - "DOMAIN-SUFFIX,openai.com"
   - "DOMAIN-SUFFIX,chatgpt.com"
   - "DOMAIN-SUFFIX,oaistatic.com"
   - "DOMAIN-SUFFIX,oaiusercontent.com"
   - "DOMAIN-SUFFIX,oaistatsig.com"
-
-# OpenAI 关联网站、已发布的用户站点、短链接及社区收录域
   - "DOMAIN-SUFFIX,chat.com"
   - "DOMAIN-SUFFIX,chatgpt.site"
-  - "DOMAIN-SUFFIX,crixet.com"
   - "DOMAIN-SUFFIX,openai.org"
-  - "DOMAIN-SUFFIX,c-openai.com"
+  - "DOMAIN-SUFFIX,crixet.com"
   - "DOMAIN-SUFFIX,openai.fm"
-  - "DOMAIN-SUFFIX,openaifoundation.org"
-  - "DOMAIN-SUFFIX,openai.fund"
   - "DOMAIN,git.chatgpt-team.site"
-
-# Sora 历史域，保留对旧链接的分流
-  - "DOMAIN-SUFFIX,sora.com"
-
-# OpenAI 官方网络文档所列的身份验证、平台依赖及可选遥测
   - "DOMAIN,cdn.openaimerge.com"
-  - "DOMAIN-SUFFIX,ct.sendgrid.net"
-  - "DOMAIN-SUFFIX,intercom.io"
-  - "DOMAIN-SUFFIX,intercomcdn.com"
-  - "DOMAIN,cdn.workos.com"
-  - "DOMAIN,challenges.cloudflare.com"
-  - "DOMAIN,forwarder.workos.com"
-  - "DOMAIN,frontend-apps-multi-region.workos.com"
-  - "DOMAIN,humb.apple.com"
-  - "DOMAIN,images.workoscdn.com"
-  - "DOMAIN,js.stripe.com"
-  - "DOMAIN,setup.workos.com"
-  - "DOMAIN,workos.imgix.net"
-  - "DOMAIN,o207216.ingest.sentry.io"
-  - "DOMAIN,o33249.ingest.sentry.io"
-  - "DOMAIN,rum.browser-intake-datadoghq.com"
 
-# OpenAI 社区收录的 CDN、实时通信、反馈及遥测主机
+# OpenAI 专属的 CDN、实时通信、验证及反馈主机
   - "DOMAIN-SUFFIX,openai.com.cdn.cloudflare.net"
   - "DOMAIN,openaiapi-site.azureedge.net"
   - "DOMAIN,openaiassets.blob.core.windows.net"
@@ -62,91 +32,35 @@ payload:
   - "DOMAIN,openaicomproductionae4b.blob.core.windows.net"
   - "DOMAIN,production-openaicom-storage.azureedge.net"
   - "DOMAIN-SUFFIX,chatgpt.livekit.cloud"
-  - "DOMAIN-SUFFIX,host.livekit.cloud"
-  - "DOMAIN-SUFFIX,turn.livekit.cloud"
-  - "DOMAIN,browser-intake-datadoghq.com"
-  - "DOMAIN,o33249.ingest.us.sentry.io"
+  - "DOMAIN,openai-api.arkoselabs.com"
   - "DOMAIN,openai.qualtrics.com"
 
-# Anthropic 主服务、静态资源和用户内容
+# ChatGPT 的动态 Azure WebPubSub 主机
+  - "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$"
+
+# Anthropic 服务、Claude 产品入口和用户内容
   - "DOMAIN-SUFFIX,anthropic.com"
   - "DOMAIN-SUFFIX,claude.ai"
   - "DOMAIN-SUFFIX,claude.com"
   - "DOMAIN-SUFFIX,claude.app"
   - "DOMAIN-SUFFIX,claudeusercontent.com"
   - "DOMAIN-SUFFIX,claudemcpcontent.com"
-
-# Anthropic 关联网站、已发布的用户站点、短链接及社区收录域
   - "DOMAIN-SUFFIX,claude.dev"
   - "DOMAIN-SUFFIX,clau.de"
   - "DOMAIN-SUFFIX,claudeacademy.com"
-  - "DOMAIN-SUFFIX,ant.dev"
-  - "DOMAIN-SUFFIX,anthropic.team"
-  - "DOMAIN-SUFFIX,chatbotclaude.com"
   - "DOMAIN-SUFFIX,claude.new"
   - "DOMAIN-SUFFIX,claude.site"
   - "DOMAIN-SUFFIX,claudemcpclient.com"
-  - "DOMAIN-SUFFIX,claudepages.dev"
-  - "DOMAIN-SUFFIX,claudestudio.com"
   - "DOMAIN-SUFFIX,antspace.dev"
 
-# Anthropic 官方网络文档所列的身份验证、平台依赖及可选遥测
-  - "DOMAIN,browser-intake-us5-datadoghq.com"
-  - "DOMAIN,http-intake.logs.us5.datadoghq.com"
-
-# Anthropic 社区收录的 CDN、实时通信、反馈及遥测主机
+# Anthropic 专属的 CDN、认证和内容主机
   - "DOMAIN,servd-anthropic-website.b-cdn.net"
-
-# Claude Code 安装、插件、更新；包括 GitHub、npm 与公共存储的共享流量
-  - "DOMAIN,storage.googleapis.com"
-  - "DOMAIN,registry.npmjs.org"
-  - "DOMAIN,github.com"
-  - "DOMAIN,raw.githubusercontent.com"
-  - "DOMAIN,formulae.brew.sh"
-
-# Claude Artifacts 使用的第三方字体和脚本库
-  - "DOMAIN,fonts.googleapis.com"
-  - "DOMAIN,fonts.gstatic.com"
-  - "DOMAIN,cdnjs.cloudflare.com"
-  - "DOMAIN,cdn.jsdelivr.net"
-  - "DOMAIN,cdn.tailwindcss.com"
-  - "DOMAIN,code.jquery.com"
-  - "DOMAIN,unpkg.com"
-
-# iOS 设备验证及 Persona 身份核验（网页）；邮件发件域为 frompersona.com
-  - "DOMAIN,register.appattest.apple.com"
-  - "DOMAIN-SUFFIX,withpersona.com"
-
-# 旧版或社区观察的登录、内容及监控主机
-  - "DOMAIN,openai-api.arkoselabs.com"
-  - "DOMAIN-SUFFIX,client-api.arkoselabs.com"
-  - "DOMAIN,static.cloudflareinsights.com"
   - "DOMAIN,anthropic.auth0.com"
   - "DOMAIN,anthropic-com.ghost.io"
   - "DOMAIN,anthropic.com.cdn.cloudflare.net"
-  - "DOMAIN,cdn.usefathom.com"
-  - "DOMAIN,cdn.growthbook.io"
-  - "DOMAIN,o1158394.ingest.us.sentry.io"
-  - "DOMAIN,api.statsig.com"
-  - "DOMAIN,statsig.com"
 
-# 共享遥测服务整域分流，覆盖其他使用 Sentry 或 Statsig 的应用
+# Sentry 共享服务（整域分流，其他应用的 Sentry 流量也会命中）
   - "DOMAIN-SUFFIX,sentry.io"
-  - "DOMAIN-SUFFIX,statsigapi.net"
-
-# Gerrit 仓库的按需变更查询
-  - "DOMAIN-WILDCARD,*-review.googlesource.com"
-
-# 动态 Azure WebPubSub 主机
-  - "DOMAIN-REGEX,^chatgpt-async-webps-prod-\\S+-\\d+\\.webpubsub\\.azure\\.com$"
-
-# Net.Coffee 的 Datadog 关键词兜底，包括区域接收端点
-  - "DOMAIN-KEYWORD,datadog"
-
-# 可选社区兜底（按需取消注释；关键词会命中其他服务）
-#   - "DOMAIN-KEYWORD,sentry"
-#   - "DOMAIN-KEYWORD,sift"
-#   - "DOMAIN,maps.googleapis.com"
 
 # v2fly/domain-list-community: MIT License, Copyright (c) 2018-2019 V2Ray.
 # Permission is hereby granted, free of charge, to any person obtaining a copy
