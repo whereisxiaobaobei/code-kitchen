@@ -18,15 +18,3 @@ wget -O monitoring_of_bidirectional_traffic https://raw.githubusercontent.com/wh
 ```bash
 wget -O install_nginx.sh https://raw.githubusercontent.com/whereisxiaobaobei/code-kitchen/refs/heads/main/install_nginx.sh && chmod +x install_nginx.sh && ./install_nginx.sh
 ```
-
-# sing-box 首选出口与自动切换
-
-在 Termius 中以 root 登录已有 sing-box 的节点后，执行下面这一行。脚本适用于 systemd 管理的 `sing-box.service`，使用 `/etc/sing-box/sing-box` 和 `/etc/sing-box/conf/01_outbounds.json` 中已有的 `ss-remote` Shadowsocks IPv6 出站，沿用本机配置的端口和凭据。
-
-```bash
-bash -o pipefail -c 'curl -fsSL https://raw.githubusercontent.com/whereisxiaobaobei/code-kitchen/main/install_singbox_egress.py | python3 -'
-```
-
-输入 `1`–`4` 保存本机首选并立即检测。此后每小时整点先查首选，不可达时按菜单编号 1 → 2 → 3 → 4 检查其余节点，首选恢复后切回。四台都不可达时保留当前出口。
-
-以后再次运行同一行即可更换首选。新装节点也可以直接运行 `sing-box-egress-select` 打开菜单，或运行 `sing-box-egress-check` 立即检测。
