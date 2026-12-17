@@ -548,6 +548,8 @@ DOMAIN-SUFFIX,wwwmfacebook.com
 DOMAIN-SUFFIX,yogalayout.com
 DOMAIN-SUFFIX,zuckerberg.com
 DOMAIN-SUFFIX,zuckerberg.net
+DOMAIN,ov-1d104299d2a447049cdc73700c9309f7.ecs.us-west-2.on.aws
+DOMAIN,xd-f1cf3d4fdb19408ea770fc6f80817dcb.ecs.us-east-1.on.aws
 DOMAIN-KEYWORD,facebook
 DOMAIN-KEYWORD,fbcdn
 IP-ASN,32934,no-resolve
